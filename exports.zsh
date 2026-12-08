@@ -1,18 +1,18 @@
 # Exports
 
-# Locale
-export LC_ALL="en_US.UTF-8"
-export LANG=en_US.UTF-8
+# Locale: en_US if the system has it (Wolfi images only ship C.UTF-8)
+if locale -a 2>/dev/null | grep -qi '^en_US\.utf-\?8$'; then
+  export LANG=en_US.UTF-8
+else
+  export LANG=C.UTF-8
+fi
 
 # GPG
-export GPG_TTY=$(tty)
+export GPG_TTY=$(tty 2>/dev/null)
 
-# Path Configuration
-# Note: $PATH is often built up; ensuring duplication doesn't happen usually handled by zsh, 
-# but we append here as per original config.
-export PATH=$PATH:/usr/local/bin
-export PATH=$PATH:/usr/local/go/bin
-PATH="$PATH:/usr/local/bin:$HOME/.local/bin:$HOME/.rd/bin:$HOME/.nats"
+# PATH. ~/.local/bin holds user-installed tools (claude, buf, ...). Language
+# toolchains are not added here: Mise provides them.
+export PATH="$HOME/.local/bin:$PATH:/usr/local/bin"
 
 # Kubeconfig
 export KUBECONFIG=~/.kube/config
@@ -20,17 +20,14 @@ export KUBECONFIG=~/.kube/config
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
 
-# Editor
-export EDITOR=nano
+# Editor (vim is in the rde image, nano is not)
+export EDITOR=vim
 
 # Krew
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
-# NVM
-export NVM_DIR="$HOME/.nvm"
-
 # PNPM
-export PNPM_HOME="/home/scott/.local/share/pnpm"
+export PNPM_HOME="$HOME/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
