@@ -50,25 +50,44 @@ else
     echo ">> Spaceship theme is already installed."
 fi
 
-# --- 4. Configuration Linking ---
-echo ">> Linking configurations..."
+# --- 4. Shell configuration ---
+echo ">> Writing ~/.zshrc..."
 
 # Get the directory where this script is located
 REPO_ROOT="$(cd "$(dirname "$0")" && pwd)"
 
-# Backup existing config if it's a file and not a symlink to our target
-backup_if_exists() {
-    target=$1
-    if [ -e "$target" ] && [ ! -L "$target" ]; then
-        echo ">> Backing up existing $target to $target.bak"
-        mv "$target" "$target.bak"
-    fi
-}
+# ~/.zshrc is a small REAL file that sources zshrc from this repo, not a symlink
+# into it: the workspace template appends its own wrappers (m8a, gh) to ~/.zshrc
+# on every start, and through a symlink they would land in this repository.
+ZSHRC="$HOME/.zshrc"
+MARK="# m8a dotfiles: sourced from"
 
-backup_if_exists "$HOME/.zshrc"
-ln -sf "$REPO_ROOT/.zshrc" "$HOME/.zshrc"
+# Older installs symlinked ~/.zshrc into the repo
+if [ -L "$ZSHRC" ]; then
+    rm -f "$ZSHRC"
+fi
 
-# --- 5. Set Default Shell ---
+# Back up a foreign ~/.zshrc once; leave ours (re-runs) alone
+if [ -f "$ZSHRC" ] && ! grep -q "$MARK" "$ZSHRC"; then
+    echo ">> Backing up existing $ZSHRC to $ZSHRC.bak"
+    mv "$ZSHRC" "$ZSHRC.bak"
+fi
+
+if [ ! -f "$ZSHRC" ]; then
+    printf '%s %s/zshrc\nsource "%s/zshrc"\n' "$MARK" "$REPO_ROOT" "$REPO_ROOT" > "$ZSHRC"
+fi
+
+# --- 5. Claude Code (native installer; it updates itself) ---
+export PATH="$HOME/.local/bin:$PATH"
+if command -v claude >/dev/null 2>&1; then
+    echo ">> Claude Code is already installed."
+else
+    echo ">> Installing Claude Code..."
+    curl -fsSL https://claude.ai/install.sh | bash \
+        || echo ">> Warning: Claude Code install failed. Run manually: curl -fsSL https://claude.ai/install.sh | bash"
+fi
+
+# --- 6. Set Default Shell ---
 CURRENT_SHELL=$(basename "$SHELL")
 if [ "$CURRENT_SHELL" != "zsh" ]; then
     echo ">> Changing default shell to zsh..."
