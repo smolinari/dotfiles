@@ -87,7 +87,11 @@ else
         || echo ">> Warning: Claude Code install failed. Run manually: curl -fsSL https://claude.ai/install.sh | bash"
 fi
 
-# --- 6. Set Default Shell ---
+# --- 6. VS Code extensions ---
+"$REPO_ROOT/install-vscode-extensions.sh" \
+    || echo ">> Warning: some VS Code extensions are missing. Run again: $REPO_ROOT/install-vscode-extensions.sh"
+
+# --- 7. Set Default Shell ---
 CURRENT_SHELL=$(basename "$SHELL")
 if [ "$CURRENT_SHELL" != "zsh" ]; then
     echo ">> Changing default shell to zsh..."

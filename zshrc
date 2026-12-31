@@ -8,7 +8,7 @@ source "$DOTFILES_DIR/exports.zsh"
 
 # Oh My Zsh (this also initialises completion; do not call compinit again)
 ZSH_THEME="spaceship"
-plugins=(git kubectl)
+plugins=(git)
 [ -s "$ZSH/oh-my-zsh.sh" ] && source "$ZSH/oh-my-zsh.sh"
 
 # Aliases

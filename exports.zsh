@@ -14,17 +14,11 @@ export GPG_TTY=$(tty 2>/dev/null)
 # toolchains are not added here: Mise provides them.
 export PATH="$HOME/.local/bin:$PATH:/usr/local/bin"
 
-# Kubeconfig
-export KUBECONFIG=~/.kube/config
-
 # Oh My Zsh
 export ZSH="$HOME/.oh-my-zsh"
 
 # Editor (vim is in the rde image, nano is not)
 export EDITOR=vim
-
-# Krew
-export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
 # PNPM
 export PNPM_HOME="$HOME/.local/share/pnpm"

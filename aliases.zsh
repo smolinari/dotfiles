@@ -1,8 +1,5 @@
 # Aliases
 
-# Kubernetes
-alias k='kubectl'
-
 # LS aliases
 alias ll='ls -alF'
 alias la='ls -A'
