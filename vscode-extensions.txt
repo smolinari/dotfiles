@@ -1,0 +1,12 @@
+# VS Code extensions for every new RDE, one ID per line.
+# The ID is on the extension's page in VS Code ("Copy Extension ID").
+# Themes and other extensions that run on your own computer do not belong here.
+anthropic.claude-code
+bierner.markdown-mermaid
+bufbuild.vscode-buf
+github.vscode-pull-request-github
+golang.go
+hashicorp.terraform
+modelog.modelog
+mongodb.mongodb-vscode
+redhat.vscode-yaml
