@@ -9,6 +9,4 @@ golang.go
 hashicorp.terraform
 modelog.modelog
 mongodb.mongodb-vscode
-ms-azuretools.vscode-containers
-ms-azuretools.vscode-docker
 redhat.vscode-yaml
