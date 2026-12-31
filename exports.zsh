@@ -5,6 +5,9 @@ if locale -a 2>/dev/null | grep -qi '^en_US\.utf-\?8$'; then
   export LANG=en_US.UTF-8
 else
   export LANG=C.UTF-8
+  # Overrides an en_US value from outside, e.g. from the computer that connects
+  # over SSH. Otherwise bash warns at every start: "cannot change locale".
+  export LC_ALL=C.UTF-8
 fi
 
 # GPG

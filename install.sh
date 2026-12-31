@@ -87,11 +87,23 @@ else
         || echo ">> Warning: Claude Code install failed. Run manually: curl -fsSL https://claude.ai/install.sh | bash"
 fi
 
-# --- 6. VS Code extensions ---
+# --- 6. Node (the MCP server of the Modelog extension needs version 24) ---
+# In $HOME, so that the mise.toml of a repository does not count.
+if (cd "$HOME" && node --version) >/dev/null 2>&1; then
+    echo ">> Node is already installed."
+elif command -v mise >/dev/null 2>&1; then
+    echo ">> Installing Node 24..."
+    (cd "$HOME" && mise use --global node@24) \
+        || echo ">> Warning: Node install failed. Run manually: mise use --global node@24"
+else
+    echo ">> Warning: neither Node nor Mise found. The Modelog MCP server will not start."
+fi
+
+# --- 7. VS Code extensions ---
 "$REPO_ROOT/install-vscode-extensions.sh" \
     || echo ">> Warning: some VS Code extensions are missing. Run again: $REPO_ROOT/install-vscode-extensions.sh"
 
-# --- 7. Set Default Shell ---
+# --- 8. Set Default Shell ---
 CURRENT_SHELL=$(basename "$SHELL")
 if [ "$CURRENT_SHELL" != "zsh" ]; then
     echo ">> Changing default shell to zsh..."
